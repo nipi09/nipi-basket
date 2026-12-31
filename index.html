@@ -24,6 +24,7 @@
     --cp-red: #D91F26;
     --cp-orange: #C2410C;
     --nv: #03C75A;
+    --nv-ink: #047857;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -35,6 +36,7 @@
       --faint: #7E8490;
       --key: #F4F5F7;
       --on-key: #111214;
+      --nv-ink: #4ADE80;
     }
   }
   * { box-sizing: border-box; }
@@ -94,20 +96,25 @@
   .banner-title { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
   .banner-sub { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; opacity: .72; }
 
-  /* Affiliate sections */
-  .plats { margin-top: 0; }
-  .plat { min-width: 0; margin-top: 12px; padding: 14px; border-radius: 20px; background: var(--card); }
+  /* Theme sections */
+  .themes { margin-top: 0; }
+  .theme { min-width: 0; margin-top: 12px; padding: 14px; border-radius: 20px; background: var(--card); }
   @media (min-width: 760px) {
     .wrap { max-width: 840px; }
-    .plat .lcards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-    .plat[data-platform="coupang"] .lcards { grid-template-columns: minmax(0, 1fr); }
+    .theme .lcards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .theme .lcard:first-child { grid-column: 1 / -1; }
   }
-  .plat-head { display: flex; align-items: center; gap: 8px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .theme-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+  .theme-name { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .theme-sub { font-size: 12.5px; color: var(--quiet); }
+  .sec-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .sbadge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+    background: var(--fill); font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .dot-coupang { background: var(--cp-red); }
   .dot-naver { background: var(--nv); }
-  .plat-name { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
-  .plat-sub { margin-left: auto; font-size: 12px; color: var(--quiet); }
   .lcards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .lcard {
     display: flex; align-items: center; gap: 10px; min-height: 58px;
@@ -115,7 +122,13 @@
     text-decoration: none; transition: transform 120ms ease-out;
   }
   .lcard:active { transform: scale(.97); }
-  .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .lc-badge {
+    display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .lc-badge.naver { background: rgb(3 199 90 / .13); color: var(--nv-ink); }
+  .lc-badge.coupang { background: rgb(255 255 255 / .22); color: #FFFFFF; }
   .lc-title { font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
   .lc-desc { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
   .lc-end { display: flex; align-items: center; flex-shrink: 0; color: var(--faint); }
@@ -165,56 +178,74 @@
     <svg class="glyph" aria-hidden="true"><use href="#i-chev"></use></svg>
   </a>
 
-  <div class="plats">
-    <section class="plat" data-platform="coupang" aria-labelledby="plat-coupang">
-      <div class="plat-head">
-        <span class="dot dot-coupang" aria-hidden="true"></span>
-        <h2 class="plat-name" id="plat-coupang">쿠팡 추천</h2>
-        <span class="plat-sub">쿠팡 파트너스</span>
+  <div class="themes">
+    <section class="theme" aria-labelledby="theme-desktop">
+      <div class="theme-head">
+        <h2 class="theme-name" id="theme-desktop">맥미니 · 데스크톱</h2>
+        <span class="theme-sub">책상 위 맥미니와 주변기기</span>
+        <span class="sec-badges">
+          <span class="sbadge"><span class="dot dot-coupang" aria-hidden="true"></span>쿠팡 파트너스</span>
+          <span class="sbadge"><span class="dot dot-naver" aria-hidden="true"></span>네이버 쇼핑 커넥트</span>
+        </span>
       </div>
       <div class="lcards">
         <a class="lcard tone-red" href="https://link.coupang.com/a/jUV2FwpsOa" target="_blank" rel="noopener noreferrer sponsored">
           <span class="lc-main">
+            <span class="lc-badge coupang">쿠팡 파트너스</span>
             <span class="lc-title">Apple 2026 맥미니 M6 (16GB / 256GB)</span>
             <span class="lc-desc">약 136만원대 · 정가 1,499,000원 · ★4.9 (후기 268+)</span>
+          </span>
+          <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
+        </a>
+        <a class="lcard tone-fill" href="https://naver.me/GRDBNJDY" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="lc-main">
+            <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
+            <span class="lc-title">데스커 모니터받침대 수납형 1000mm 화이트</span>
+            <span class="lc-desc">55,000원 (11% 할인) · ★4.85 (리뷰 5,761)</span>
+          </span>
+          <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
+        </a>
+        <a class="lcard tone-fill" href="https://naver.me/GmpT5phn" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="lc-main">
+            <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
+            <span class="lc-title">사테치 맥미니 M6/M5 Pro/M4 스탠드 C타입허브 멀티허브 NVMe M.2 SSD 케이스</span>
+            <span class="lc-desc">125,100원 (10% 할인) · ★4.88 (리뷰 868)</span>
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
       </div>
     </section>
 
-    <section class="plat" data-platform="naver" aria-labelledby="plat-naver">
-      <div class="plat-head">
-        <span class="dot dot-naver" aria-hidden="true"></span>
-        <h2 class="plat-name" id="plat-naver">네이버 쇼핑 커넥트</h2>
-        <span class="plat-sub">브랜드 커넥트</span>
+    <section class="theme" aria-labelledby="theme-winter">
+      <div class="theme-head">
+        <h2 class="theme-name" id="theme-winter">겨울 보습 · 스킨케어</h2>
+        <span class="theme-sub">건조한 겨울, 촉촉한 케어</span>
+        <span class="sec-badges">
+          <span class="sbadge"><span class="dot dot-naver" aria-hidden="true"></span>네이버 쇼핑 커넥트</span>
+        </span>
       </div>
       <div class="lcards">
-        <a class="lcard tone-fill" href="https://naver.me/GJZ2oqtk" target="_blank" rel="noopener noreferrer sponsored">
-          <span class="lc-main">
-            <span class="lc-title">애플 에어팟 5 (MKFW4KH/A)</span>
-            <span class="lc-desc">195,020원 · 애플 공식 브랜드스토어 · ★4.91 (리뷰 2,710)</span>
-          </span>
-          <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
-        </a>
         <a class="lcard tone-fill" href="https://naver.me/xNpFERN4" target="_blank" rel="noopener noreferrer sponsored">
           <span class="lc-main">
+            <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">아누아 PDRN 히알루론산 캡슐 세럼 30ml 2개</span>
             <span class="lc-desc">33,900원 (56% 할인) · ★4.8 (리뷰 6,690)</span>
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/GRDBNJDY" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" href="https://naver.me/xgXIlKWq" target="_blank" rel="noopener noreferrer sponsored">
           <span class="lc-main">
-            <span class="lc-title">데스커 모니터받침대 수납형 1000mm 화이트</span>
-            <span class="lc-desc">55,000원 (11% 할인) · ★4.85 (리뷰 5,761)</span>
+            <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
+            <span class="lc-title">피지오겔 레드수딩 AI 리페어크림 더블 100ml×2 (+로자테카 세럼 10ml)</span>
+            <span class="lc-desc">55,900원 (29% 할인) · ★4.9 (리뷰 5,787)</span>
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/G8fFD1IM" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" href="https://naver.me/GWWXbfpc" target="_blank" rel="noopener noreferrer sponsored">
           <span class="lc-main">
-            <span class="lc-title">불스원 레인OK 프리미엄 에탄올 워셔액 1800ml 6개입</span>
-            <span class="lc-desc">14,900원 (21% 할인) · ★4.88 (리뷰 12,281)</span>
+            <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
+            <span class="lc-title">춘몽 도플 퍼퓸 레티놀 핸드크림 오드우드 50ml</span>
+            <span class="lc-desc">15,000원 (37% 할인) · ★4.9 (리뷰 510)</span>
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
