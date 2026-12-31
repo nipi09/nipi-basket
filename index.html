@@ -142,6 +142,27 @@
   .tone-red .lc-desc, .tone-orange .lc-desc { color: rgb(255 255 255 / .86); }
   .tone-red .lc-end, .tone-orange .lc-end { color: rgb(255 255 255 / .9); }
 
+  /* Spotlight (item landing from ?item=slug) */
+  .spot {
+    margin-top: 12px; padding: 14px; border-radius: 20px; background: var(--card);
+    border: 2px solid var(--brand); box-shadow: 0 8px 22px rgb(249 115 22 / .16);
+  }
+  .spot-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .spot-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .spot-badge {
+    display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+    background: var(--brand); color: #FFFFFF; font-size: 11.5px; font-weight: 700;
+    letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .spot-all {
+    margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+    font-size: 12.5px; font-weight: 700; color: var(--brand); text-decoration: none; white-space: nowrap;
+  }
+  .spot .lcards { margin-top: 8px; }
+  .spot .lcard { padding: 12px 12px 12px 12px; border-radius: 14px; }
+  .spot .lc-thumb { width: 88px; height: 88px; }
+  .spot .lc-title { font-size: 16px; }
+
   /* Footer */
   .foot { margin-top: 18px; padding: 0 4px; text-align: center; }
   .foot p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--faint); }
@@ -175,6 +196,15 @@
     <p>※ 네이버 쇼핑 커넥트 활동의 일환으로, 판매 시 수수료를 제공받습니다.</p>
   </section>
 
+  <section class="spot" id="spot" aria-labelledby="spot-title" hidden>
+    <div class="spot-head">
+      <h2 class="spot-title" id="spot-title">방금 보신 상품</h2>
+      <span class="spot-badge">링크로 들어온 상품</span>
+      <a class="spot-all" href="#themes">전체 상품 보기</a>
+    </div>
+    <div class="lcards" id="spotCards"></div>
+  </section>
+
   <a class="banner" href="mailto:dhxogus86@gmail.com?subject=%ED%98%91%EC%97%85%C2%B7%EB%B0%B0%EB%84%88%20%EB%AC%B8%EC%9D%98%20%E2%80%94%20nipi%EC%9D%98%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88">
     <span class="banner-main">
       <span class="banner-title">협업 배너 문의 환영</span>
@@ -183,7 +213,7 @@
     <svg class="glyph" aria-hidden="true"><use href="#i-chev"></use></svg>
   </a>
 
-  <div class="themes">
+  <div class="themes" id="themes">
     <section class="theme" aria-labelledby="theme-desktop">
       <div class="theme-head">
         <h2 class="theme-name" id="theme-desktop">맥미니 · 데스크톱</h2>
@@ -194,7 +224,7 @@
         </span>
       </div>
       <div class="lcards">
-        <a class="lcard tone-red" href="https://link.coupang.com/a/jUV2FwpsOa" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-red" data-slug="macmini" href="https://link.coupang.com/a/jUV2FwpsOa" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/01-mac-mini-m6.jpg" alt="Apple 2026 맥미니 M6" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge coupang">쿠팡 파트너스</span>
@@ -203,7 +233,7 @@
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/GRDBNJDY" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" data-slug="desker" href="https://naver.me/GRDBNJDY" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/03-desker-monitor-stand.jpg" alt="데스커 모니터받침대 수납형 1000mm 화이트" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
@@ -212,7 +242,7 @@
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/GmpT5phn" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" data-slug="satechi" href="https://naver.me/GmpT5phn" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/02-satechi-stand-hub.jpg" alt="사테치 맥미니 스탠드 C타입허브 멀티허브 NVMe M.2 SSD 케이스" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
@@ -233,7 +263,7 @@
         </span>
       </div>
       <div class="lcards">
-        <a class="lcard tone-fill" href="https://naver.me/xNpFERN4" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" data-slug="anua" href="https://naver.me/xNpFERN4" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/05-anua-pdrn-serum.jpg" alt="아누아 PDRN 히알루론산 캡슐 세럼 30ml 2개" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
@@ -242,7 +272,7 @@
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/xgXIlKWq" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" data-slug="physiogel" href="https://naver.me/xgXIlKWq" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/06-physiogel-red-soothing.jpg" alt="피지오겔 레드수딩 AI 리페어크림 더블 100ml×2 (+로자테카 세럼 10ml)" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
@@ -251,7 +281,7 @@
           </span>
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
-        <a class="lcard tone-fill" href="https://naver.me/GWWXbfpc" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="lcard tone-fill" data-slug="chunmong" href="https://naver.me/GWWXbfpc" target="_blank" rel="noopener noreferrer sponsored">
           <img class="lc-thumb" src="img/04-chunmong-handcream.jpg" alt="춘몽 도플 퍼퓸 레티놀 핸드크림 오드우드 50ml" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
@@ -286,5 +316,21 @@
     <p>© nipi의 장바구니</p>
   </footer>
 </main>
+<script>
+(function () {
+  var SLUGS = ['macmini', 'satechi', 'desker', 'chunmong', 'anua', 'physiogel'];
+  var slug = '';
+  try { slug = (new URLSearchParams(location.search).get('item') || '').trim().toLowerCase(); } catch (e) {}
+  if (!slug) slug = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
+  if (!slug || SLUGS.indexOf(slug) === -1) return;
+  var card = document.querySelector('.lcard[data-slug="' + slug + '"]');
+  var spot = document.getElementById('spot');
+  var spotCards = document.getElementById('spotCards');
+  if (!card || !spot || !spotCards) return;
+  card.classList.add('is-spot');
+  spotCards.appendChild(card);
+  spot.hidden = false;
+})();
+</script>
 </body>
 </html>
