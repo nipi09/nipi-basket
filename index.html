@@ -117,11 +117,16 @@
   .dot-naver { background: var(--nv); }
   .lcards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .lcard {
-    display: flex; align-items: center; gap: 10px; min-height: 58px;
-    padding: 11px 12px 11px 14px; border-radius: 12px; background: var(--fill);
+    display: flex; align-items: center; gap: 12px; min-height: 58px;
+    padding: 10px 12px 10px 10px; border-radius: 12px; background: var(--fill);
     text-decoration: none; transition: transform 120ms ease-out;
   }
   .lcard:active { transform: scale(.97); }
+  .lc-thumb {
+    width: 72px; height: 72px; border-radius: 10px; flex-shrink: 0;
+    object-fit: cover; display: block; background: #FFFFFF;
+  }
+  .lcard:not(:has(.lc-thumb)) { padding-left: 14px; }
   .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .lc-badge {
     display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px;
@@ -190,6 +195,7 @@
       </div>
       <div class="lcards">
         <a class="lcard tone-red" href="https://link.coupang.com/a/jUV2FwpsOa" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/01-mac-mini-m6.jpg" alt="Apple 2026 맥미니 M6" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge coupang">쿠팡 파트너스</span>
             <span class="lc-title">Apple 2026 맥미니 M6 (16GB / 256GB)</span>
@@ -198,6 +204,7 @@
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
         <a class="lcard tone-fill" href="https://naver.me/GRDBNJDY" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/03-desker-monitor-stand.jpg" alt="데스커 모니터받침대 수납형 1000mm 화이트" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">데스커 모니터받침대 수납형 1000mm 화이트</span>
@@ -206,6 +213,7 @@
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
         <a class="lcard tone-fill" href="https://naver.me/GmpT5phn" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/02-satechi-stand-hub.jpg" alt="사테치 맥미니 스탠드 C타입허브 멀티허브 NVMe M.2 SSD 케이스" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">사테치 맥미니 M6/M5 Pro/M4 스탠드 C타입허브 멀티허브 NVMe M.2 SSD 케이스</span>
@@ -226,6 +234,7 @@
       </div>
       <div class="lcards">
         <a class="lcard tone-fill" href="https://naver.me/xNpFERN4" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/05-anua-pdrn-serum.jpg" alt="아누아 PDRN 히알루론산 캡슐 세럼 30ml 2개" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">아누아 PDRN 히알루론산 캡슐 세럼 30ml 2개</span>
@@ -234,6 +243,7 @@
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
         <a class="lcard tone-fill" href="https://naver.me/xgXIlKWq" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/06-physiogel-red-soothing.jpg" alt="피지오겔 레드수딩 AI 리페어크림 더블 100ml×2 (+로자테카 세럼 10ml)" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">피지오겔 레드수딩 AI 리페어크림 더블 100ml×2 (+로자테카 세럼 10ml)</span>
@@ -242,6 +252,7 @@
           <span class="lc-end" aria-hidden="true"><svg class="glyph"><use href="#i-chev"></use></svg></span>
         </a>
         <a class="lcard tone-fill" href="https://naver.me/GWWXbfpc" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="lc-thumb" src="img/04-chunmong-handcream.jpg" alt="춘몽 도플 퍼퓸 레티놀 핸드크림 오드우드 50ml" width="72" height="72">
           <span class="lc-main">
             <span class="lc-badge naver">네이버 쇼핑 커넥트</span>
             <span class="lc-title">춘몽 도플 퍼퓸 레티놀 핸드크림 오드우드 50ml</span>
